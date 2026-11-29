@@ -1,5 +1,5 @@
 Prefix: DIFF
-Next: 9
+Next: 10
 ### DIFF-4 · P3 · Guard CLI success and failure contracts at the process boundary
 
 - **Area:** CLI · tests
@@ -44,3 +44,12 @@ Next: 9
 - **Recommendation:** When a comparison is needed, measure representative test and renderer workloads against an appropriate baseline with interleaved runs and host gates. Investigate the historical regression if it reproduces, and assess Linux separately if it is in scope.
 - **Fix with:** benchmark-checklist
 - **Effort:** M
+
+### DIFF-9 · P3 · Terminal version output omits the owned maintainer footer
+
+- **Area:** Owned-tool CLI
+- **Where:** `src/main.rs`; `tests/cli.rs`; `aeffb074eff9`; https://github.com/joshuarli/usr/blob/d90ae42ca55055ff4a665b861168ac77ee87feb9/dotfiles/base/.agents/standards/design-cli.md#owned-tools
+- **Problem:** The provenance-verified macOS installation returned success for `diff-pretty --version` with stdout on a pseudoterminal. Its version response lacked the exact owned maintainer line. The redirected response also had no footer. Terminal version output is a support discovery path.
+- **Recommendation:** Recheck the current built commands. Share the primary-help footer with the terminal version path. Add a PTY assertion for one exact footer and a redirected-output regression assertion. Preserve machine version and protocol output, existing version selectors, and other meanings of -v.
+- **Fix with:** none
+- **Effort:** S
