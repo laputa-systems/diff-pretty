@@ -1,5 +1,5 @@
 Prefix: DIFF
-Next: 10
+Next: 11
 ### DIFF-4 · P3 · Guard CLI success and failure contracts at the process boundary
 
 - **Area:** CLI · tests
@@ -52,4 +52,13 @@ Next: 10
 - **Problem:** The provenance-verified macOS installation returned success for `diff-pretty --version` with stdout on a pseudoterminal. Its version response lacked the exact owned maintainer line. The redirected response also had no footer. Terminal version output is a support discovery path.
 - **Recommendation:** Implement both `--version` and the `version` subcommand. Show the same maintainer footer once in both terminal responses. Preserve the existing redirected and structured version formats. Keep `-v` as an alias only where it already means version, and preserve verbose or other meanings elsewhere. Test both required forms on a PTY and under capture.
 - **Fix with:** none
+- **Effort:** S
+
+### DIFF-10 · P3 · Remove the unreachable scrl terminal runner
+
+- **Area:** scrl · dead code
+- **Where:** `scrl/src/session.rs`; `scrl/src/terminal.rs`; `.cargo/mutants-gate.toml`; parked branch `refactor/scrl-dead-runner-current` (`67ef81a`); an earlier variant on `park/mac-scrl-dead-runner`
+- **Problem:** DSLP-5 (#47) removed the unreachable source runner. Branch `refactor/scrl-dead-runner-current` also removes the terminal runner that no entry point reaches, but it never became a PR and now conflicts with main in `scrl/src/session.rs` and the mutation-gate configuration.
+- **Recommendation:** Confirm on current main that no entry point reaches the terminal runner, rebase the branch, refresh the mutation-gate records for the changed sources, and land it.
+- **Fix with:** dead-code-archaeology
 - **Effort:** S
