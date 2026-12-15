@@ -3,7 +3,7 @@ Next: 11
 ### DIFF-4 · P3 · Guard CLI success and failure contracts at the process boundary
 
 - **Area:** CLI · tests
-- **Where:** tests/cli.rs:4; src/main.rs:20; scrl/src/main.rs:54; scrl/tests/auto_paging.rs:13
+- **Where:** tests/cli.rs:12; src/main.rs:69; scrl/src/main.rs:56; scrl/tests/auto_paging.rs:13
 - **Problem:** Both CLI suites now assert valid output, paging options, help and representative read and write errors, and the mutation gate includes both entry points. Remaining process-level edge cases and untested terminal interleavings can still regress without a focused witness.
 - **Recommendation:** Audit the CLI process boundaries for user-visible gaps and add bounded literal-output or exit-status scenarios only where existing tests do not protect the contract.
 - **Fix with:** test-audit
@@ -49,8 +49,8 @@ Next: 11
 
 - **Area:** Owned-tool CLI
 - **Where:** `src/main.rs`; `tests/cli.rs`; `aeffb074eff9`; https://github.com/joshuarli/usr/blob/d90ae42ca55055ff4a665b861168ac77ee87feb9/dotfiles/base/.agents/standards/design-cli.md#owned-tools
-- **Problem:** The provenance-verified macOS installation returned success for `diff-pretty --version` with stdout on a pseudoterminal. Its version response lacked the exact owned maintainer line. The redirected response also had no footer. Terminal version output is a support discovery path.
-- **Recommendation:** Implement both `--version` and the `version` subcommand. Show the same maintainer footer once in both terminal responses. Preserve the existing redirected and structured version formats. Keep `-v` as an alias only where it already means version, and preserve verbose or other meanings elsewhere. Test both required forms on a PTY and under capture.
+- **Problem:** The provenance-verified macOS installation returned success for `diff-pretty --version` with stdout on a pseudoterminal; its version response lacked the exact owned maintainer line, and the redirected response also had no footer. Current main (`src/main.rs:69`) has no `--version` or `version` handling at all: `parse_paging` ignores unknown flags such as `--version` and no version output or footer exists. Terminal version output is a support discovery path.
+- **Recommendation:** Implement both `--version` and the `version` subcommand. Show the same maintainer footer once in both terminal responses, and keep redirected or machine version output footer-free and stable. Keep `-v` as an alias only where it already means version, and preserve verbose or other meanings elsewhere. Test both required forms on a PTY and under capture.
 - **Fix with:** none
 - **Effort:** S
 
@@ -58,7 +58,7 @@ Next: 11
 
 - **Area:** scrl · dead code
 - **Where:** `scrl/src/session.rs`; `scrl/src/terminal.rs`; `.cargo/mutants-gate.toml`; parked branch `refactor/scrl-dead-runner-current` (`67ef81a`); an earlier variant on `park/mac-scrl-dead-runner`
-- **Problem:** DSLP-5 (#47) removed the unreachable source runner. Branch `refactor/scrl-dead-runner-current` also removes the terminal runner that no entry point reaches, but it never became a PR and now conflicts with main in `scrl/src/session.rs` and the mutation-gate configuration.
-- **Recommendation:** Confirm on current main that no entry point reaches the terminal runner, rebase the branch, refresh the mutation-gate records for the changed sources, and land it.
+- **Problem:** DSLP-5 (#47, `e5f7d97`) already removed the unreachable retained-source body from `run_terminal` and the unused `read_event_tty` helper. Main now keeps a reachable `run_terminal` wrapper and a duplicate non-Unix fallback, while the non-Unix `run_terminal_live` at `scrl/src/session.rs:1198` has no caller. Branch `refactor/scrl-dead-runner-current` still carries the older removal and never became a PR; it conflicts with main in `scrl/src/session.rs`, `scrl/src/terminal.rs` and the mutation-gate configuration, and its remaining unique change deletes the `run_terminal` wrappers and that unreachable non-Unix `run_terminal_live` fallback.
+- **Recommendation:** Rebase the branch onto current main, keep only the remaining wrapper and dead non-Unix fallback cleanup, refresh the mutation-gate records for the changed sources, and land it.
 - **Fix with:** dead-code-archaeology
 - **Effort:** S
