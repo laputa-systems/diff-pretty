@@ -10,11 +10,11 @@ terminal = ["dep:rustix"]
 [dependencies]
 regex-lite = "0.1.9"
 unicode-width = "0.2"
-rustix = { version = "1.1", optional = true, features = ["termios"] }
+rustix = { package = "laputa-rustix", registry = "mycrates", version = "1.1", optional = true, features = ["termios"] }
 
 [dev-dependencies]
 rustybench = "0.5"
-rustix = { version = "1.1", features = ["fs", "process", "pty", "termios"] }
+rustix = { package = "laputa-rustix", registry = "mycrates", version = "1.1", features = ["fs", "process", "pty", "termios"] }
 
 [[bin]]
 name = "scrl"
