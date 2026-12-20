@@ -78,7 +78,7 @@ jobs:
       - name: Isolate mutation builds
         run: echo "CARGO_HOME=$RUNNER_TEMP/mutation-cargo" >> "$GITHUB_ENV"
       - name: Install cargo-mutants
-        uses: taiki-e/install-action@v2.90.4
+        uses: taiki-e/install-action@v2.90.19
         with:
           tool: cargo-mutants@27.1.0
       - name: Gate selftests
