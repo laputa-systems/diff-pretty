@@ -44,49 +44,49 @@ sha256 = 'fcde560cbb7d579cfb3fa6403c4b897a061c344fb23762798d63cf3abe68d23e'
 reason = 'the UTF-8 fallback yields the same text event for a single ASCII byte'
 
 [[equivalent]]
-name = 'src/render.rs:1119:5: replace has_terminal_controls -> bool with true'
+name = 'src/render.rs:1118:5: replace has_terminal_controls -> bool with true'
 file = 'src/render.rs'
-sha256 = '2223b5f93ae1b6ba272a1fcc38fd8c9a212d04a7bbae6800815293dbe258617b'
+sha256 = '771a5d1083fa0295f116424bd1225c12c987e76d8d5b8f9c713185abf6cf5ced'
 reason = 'Always scans rather than borrowing; the stripper emits the same bytes.'
 
 [[equivalent]]
-name = 'src/render.rs:1119:57: replace && with || in has_terminal_controls'
+name = 'src/render.rs:1118:57: replace && with || in has_terminal_controls'
 file = 'src/render.rs'
-sha256 = '2223b5f93ae1b6ba272a1fcc38fd8c9a212d04a7bbae6800815293dbe258617b'
+sha256 = '771a5d1083fa0295f116424bd1225c12c987e76d8d5b8f9c713185abf6cf5ced'
 reason = 'Always scans rather than borrowing; the stripper emits the same bytes.'
 
 [[equivalent]]
-name = 'src/render.rs:1159:23: replace += with -= in push_metadata_line'
+name = 'src/render.rs:1158:23: replace += with -= in push_metadata_line'
 file = 'src/render.rs'
-sha256 = '2223b5f93ae1b6ba272a1fcc38fd8c9a212d04a7bbae6800815293dbe258617b'
+sha256 = '771a5d1083fa0295f116424bd1225c12c987e76d8d5b8f9c713185abf6cf5ced'
 reason = 'The scanner is called at ESC and always returns Some, so the fallback is unreachable.'
 
 [[equivalent]]
-name = 'src/render.rs:1159:23: replace += with *= in push_metadata_line'
+name = 'src/render.rs:1158:23: replace += with *= in push_metadata_line'
 file = 'src/render.rs'
-sha256 = '2223b5f93ae1b6ba272a1fcc38fd8c9a212d04a7bbae6800815293dbe258617b'
+sha256 = '771a5d1083fa0295f116424bd1225c12c987e76d8d5b8f9c713185abf6cf5ced'
 reason = 'The scanner is called at ESC and always returns Some, so the fallback is unreachable.'
 
 [[equivalent]]
-name = 'src/render.rs:1193:60: replace || with && in terminal_control_end'
+name = 'src/render.rs:1192:60: replace || with && in terminal_control_end'
 file = 'src/render.rs'
-sha256 = '2223b5f93ae1b6ba272a1fcc38fd8c9a212d04a7bbae6800815293dbe258617b'
+sha256 = '771a5d1083fa0295f116424bd1225c12c987e76d8d5b8f9c713185abf6cf5ced'
 reason = 'Only the SGR classification Boolean changes; both callers discard it.'
 
 [[equivalent]]
-name = 'src/render.rs:1194:56: replace && with || in terminal_control_end'
+name = 'src/render.rs:1193:56: replace && with || in terminal_control_end'
 file = 'src/render.rs'
-sha256 = '2223b5f93ae1b6ba272a1fcc38fd8c9a212d04a7bbae6800815293dbe258617b'
+sha256 = '771a5d1083fa0295f116424bd1225c12c987e76d8d5b8f9c713185abf6cf5ced'
 reason = 'Only the SGR classification Boolean changes; both callers discard it.'
 
 [[equivalent]]
-name = 'src/render.rs:1194:48: replace == with != in terminal_control_end'
+name = 'src/render.rs:1193:48: replace == with != in terminal_control_end'
 file = 'src/render.rs'
-sha256 = '2223b5f93ae1b6ba272a1fcc38fd8c9a212d04a7bbae6800815293dbe258617b'
+sha256 = '771a5d1083fa0295f116424bd1225c12c987e76d8d5b8f9c713185abf6cf5ced'
 reason = 'Only the SGR classification Boolean changes; both callers discard it.'
 
 [[equivalent]]
-name = 'src/render.rs:1211:38: replace + with * in terminal_control_end'
+name = 'src/render.rs:1210:38: replace + with * in terminal_control_end'
 file = 'src/render.rs'
-sha256 = '2223b5f93ae1b6ba272a1fcc38fd8c9a212d04a7bbae6800815293dbe258617b'
+sha256 = '771a5d1083fa0295f116424bd1225c12c987e76d8d5b8f9c713185abf6cf5ced'
 reason = 'The remaining BEL is removed by the caller as a bare control.'
