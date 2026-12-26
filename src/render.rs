@@ -489,7 +489,6 @@ impl Default for Writer {
 ///
 /// `w` is a single line buffer reused across all hunk lines; `flush` clears it
 /// while retaining capacity, so the per-line `String` is allocated once.
-#[allow(clippy::too_many_arguments)]
 fn write_hunk_line(
     out: &mut impl RenderSink,
     w: &mut Writer,

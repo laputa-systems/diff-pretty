@@ -161,7 +161,6 @@ impl Document {
         )
     }
 
-    #[allow(clippy::too_many_arguments)]
     pub(crate) fn write_viewport_search<W: Write + ?Sized>(
         &self,
         output: &mut W,
