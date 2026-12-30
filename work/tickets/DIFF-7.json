@@ -1,0 +1,22 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/diff-pretty",
+    "id": "DIFF-7"
+  },
+  "title": "Cover remaining renderer and pager behavior boundaries",
+  "priority": "P3",
+  "state": "open",
+  "problem": "Existing literal renderer, session, source and PTY tests do not establish full diff-format or exported API coverage, every search and streaming error decision, live-loop interleaving, resize or terminal lifecycle behavior. Wider mutation and coverage inventories are incomplete, so regressions in those paths may go undetected.",
+  "recommendation": "Identify reachable user-visible gaps in these paths, add focused behavioral witnesses or document dispositions, and refresh coverage and targeted mutation results without treating incomplete runs as passes.",
+  "scope": [
+    "src/render.rs",
+    "scrl/src/session.rs",
+    "scrl/src/terminal.rs",
+    "scrl/src/document.rs",
+    "scrl/src/search.rs",
+    "scrl/src/source.rs",
+    "tests/pager_entry.rs"
+  ]
+}

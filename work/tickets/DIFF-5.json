@@ -1,0 +1,16 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/diff-pretty",
+    "id": "DIFF-5"
+  },
+  "title": "Broaden CLI journey measurements",
+  "priority": "P3",
+  "state": "open",
+  "problem": "Redirected rendering and a PTY paging/search journey now cover one fixture each. Other fixture sizes, child CPU and peak memory, and broader render correctness oracles remain unmeasured.",
+  "recommendation": "Expand coverage when a concrete regression or workload warrants it. P3 because representative process boundaries now have checked measurements.",
+  "scope": [
+    "benches/bench.rs"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/diff-pretty",
+    "id": "DIFF-6"
+  },
+  "title": "Qualify benchmark comparisons and attribution",
+  "priority": "P3",
+  "state": "open",
+  "problem": "Steady-state allocator counts and elapsed samples do not explain CPU, peak footprint or I/O, and the persisted host baseline is not an interleaved gated reference. Fixture and host changes can confound comparisons.",
+  "recommendation": "Qualify interleaved comparisons and fixture identity, and document separate CPU sampling, allocation and syscall attribution runs with their overhead.",
+  "scope": [
+    "benches/bench.rs",
+    "docs/development.md"
+  ]
+}
