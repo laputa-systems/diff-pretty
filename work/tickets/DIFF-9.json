@@ -1,0 +1,17 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/diff-pretty",
+    "id": "DIFF-9"
+  },
+  "title": "Terminal version output omits the owned maintainer footer",
+  "priority": "P3",
+  "state": "open",
+  "problem": "The provenance-verified macOS installation returned success for `diff-pretty --version` with stdout on a pseudoterminal; its version response lacked the exact owned maintainer line, and the redirected response also had no footer. Current main (`src/main.rs:69`) has no `--version` or `version` handling at all: `parse_paging` ignores unknown flags such as `--version` and no version output or footer exists. Terminal version output is a support discovery path. Where: `src/main.rs`; `tests/cli.rs`; `aeffb074eff9`; https://github.com/joshuarli/usr/blob/d90ae42ca55055ff4a665b861168ac77ee87feb9/dotfiles/base/.agents/standards/design-cli.md#owned-tools.",
+  "recommendation": "Implement both `--version` and the `version` subcommand. Show the same maintainer footer once in both terminal responses, and keep redirected or machine version output footer-free and stable. Keep `-v` as an alias only where it already means version, and preserve verbose or other meanings elsewhere. Test both required forms on a PTY and under capture.",
+  "scope": [
+    "src/main.rs",
+    "tests/cli.rs"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/diff-pretty",
+    "id": "DIFF-4"
+  },
+  "title": "Guard CLI success and failure contracts at the process boundary",
+  "priority": "P3",
+  "state": "open",
+  "problem": "Both CLI suites now assert valid output, paging options, help and representative read and write errors, and the mutation gate includes both entry points. Remaining process-level edge cases and untested terminal interleavings can still regress without a focused witness. Where: tests/cli.rs:12; src/main.rs:69; scrl/src/main.rs:56; scrl/tests/auto_paging.rs:13.",
+  "recommendation": "Audit the CLI process boundaries for user-visible gaps and add bounded literal-output or exit-status scenarios only where existing tests do not protect the contract.",
+  "scope": [
+    "tests/cli.rs",
+    "src/main.rs",
+    "scrl/src/main.rs",
+    "scrl/tests/auto_paging.rs"
+  ]
+}

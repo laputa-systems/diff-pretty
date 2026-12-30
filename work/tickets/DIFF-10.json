@@ -1,0 +1,18 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/diff-pretty",
+    "id": "DIFF-10"
+  },
+  "title": "Remove the unreachable scrl terminal runner",
+  "priority": "P3",
+  "state": "open",
+  "problem": "DSLP-5 (#47, `e5f7d97`) already removed the unreachable retained-source body from `run_terminal` and the unused `read_event_tty` helper. Main now keeps a reachable `run_terminal` wrapper and a duplicate non-Unix fallback, while the non-Unix `run_terminal_live` at `scrl/src/session.rs:1198` has no caller. Branch `refactor/scrl-dead-runner-current` still carries the older removal and never became a PR; it conflicts with main in `scrl/src/session.rs`, `scrl/src/terminal.rs` and the mutation-gate configuration, and its remaining unique change deletes the `run_terminal` wrappers and that unreachable non-Unix `run_terminal_live` fallback. Where: `scrl/src/session.rs`; `scrl/src/terminal.rs`; `.cargo/mutants-gate.toml`; parked branch `refactor/scrl-dead-runner-current` (`67ef81a`); an earlier variant on `park/mac-scrl-dead-runner`.",
+  "recommendation": "Rebase the branch onto current main, keep only the remaining wrapper and dead non-Unix fallback cleanup, refresh the mutation-gate records for the changed sources, and land it.",
+  "scope": [
+    "scrl/src/session.rs",
+    "scrl/src/terminal.rs",
+    ".cargo/mutants-gate.toml"
+  ]
+}

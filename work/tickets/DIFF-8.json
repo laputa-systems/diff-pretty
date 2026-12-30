@@ -1,0 +1,18 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/diff-pretty",
+    "id": "DIFF-8"
+  },
+  "title": "Qualify current test and renderer performance",
+  "priority": "P3",
+  "state": "open",
+  "problem": "Quiet-host paired test-cost and cumulative renderer runtime measurements at the integrated revision were deferred. A historical corpus regression at dca96f1 against 49a1c97 had no established cause, while a later candidate comparison did not reproduce it. Linux performance was also unmeasured.",
+  "recommendation": "When a comparison is needed, measure representative test and renderer workloads against an appropriate baseline with interleaved runs and host gates. Investigate the historical regression if it reproduces, and assess Linux separately if it is in scope.",
+  "scope": [
+    "Makefile",
+    "benches/bench.rs",
+    "docs/development.md"
+  ]
+}
