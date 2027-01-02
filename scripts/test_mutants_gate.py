@@ -22,10 +22,10 @@ CONFIG = {'irrelevant': ['*.md', 'docs/**', 'LICENSE']}
 
 class SelectionTests(unittest.TestCase):
     def test_all_change_classes_and_rename(self):
-        changes = parse_changes('D\0tests/cli.rs\0R100\0src/old.rs\0scrl/src/new.rs\0M\0Cargo.lock\0M\0README.md\0M\0scripts/mutants_gate.py\0')
+        changes = parse_changes('D\0tests/cli.rs\0R100\0src/old.rs\0scrl/src/new.rs\0M\0Cargo.lock\0A\0sdk/usr/lib/libSystem.tbd\0M\0README.md\0M\0scripts/mutants_gate.py\0')
         self.assertEqual({p: classify(p, s, CONFIG) for p, s in changes.items()}, {
             'tests/cli.rs': 'tests or fixtures', 'src/old.rs': 'deleted production',
-            'scrl/src/new.rs': 'production', 'Cargo.lock': 'build configuration',
+            'scrl/src/new.rs': 'production', 'Cargo.lock': 'build configuration', 'sdk/usr/lib/libSystem.tbd': 'build configuration',
             'README.md': 'irrelevant', 'scripts/mutants_gate.py': 'gate'})
         self.assertEqual(classify('unknown.file', 'M', CONFIG), 'unclassified')
         self.assertEqual(classify('tests/fixture.txt', 'D', CONFIG), 'tests or fixtures')
