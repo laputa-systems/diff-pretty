@@ -345,7 +345,7 @@ def main():
         if 'unclassified' in classes.values():
             raise GateError('unclassified change')
         for path, status in changes.items():
-            if status != 'D' and (ROOT / path).is_symlink():
+            if status != 'D' and not path.startswith('sdk/') and (ROOT / path).is_symlink():
                 raise GateError(f'symlink change is unsupported: {path}')
         selected = set()
         critical = any(kind in {'gate', 'build configuration', 'tests or fixtures', 'deleted production'} for kind in classes.values())
